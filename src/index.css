@@ -1,0 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #010a13; /* Un azul muy oscuro, estilo cliente de LoL */
+  color: #f0e6d2; /* Un tono pergamino/dorado clarito */
+  min-height: 100vh;
+  /* Centramos el contenido principal en la pantalla */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#root {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}

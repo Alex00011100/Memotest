@@ -1,0 +1,116 @@
+/* Grilla del Tablero */
+.tablero {
+  display: grid;
+  gap: 10px; 
+  margin: 0 auto;
+  padding: 10px;
+  width: 100%;
+  max-width: 750px; 
+  max-height: 72vh; 
+  justify-content: center;
+  align-content: center;
+}
+
+/* Contenedor de la Carta (Da la perspectiva 3D) */
+.carta-contenedor {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 115px; /*  Limita la altura máxima de cada carta para que las 6 filas entren cómodas */
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* El elemento que realmente gira */
+.carta-interior {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Clase dinámica que aplica React cuando volteada es true */
+.carta-interior.volteada {
+  transform: rotateY(180deg);
+}
+
+/* Caras de la carta (Frente y Dorso comparten esto) */
+.carta-cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Oculta la cara que está de espaldas */
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.carta-cara img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El frente arranca girado 180 grados, esperando que la carta rote */
+.carta-frente {
+  transform: rotateY(180deg);
+  background-color: #1a1a1a;
+}
+
+.carta-dorso {
+  background-color: #0a1428; /* Un azul estilo Hextech de LoL */
+  border: 2px solid #c89b3c; /* Dorado LoL */
+}
+/* Estilos extra para App.jsx */
+.app-contenedor {
+  text-align: center;
+  width: 100%;
+  max-width: 1200px; /* Le damos mucho más margen para que respire */
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.titulo {
+  color: #c89b3c;
+  margin-bottom: 20px;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.botones-dificultad, .controles-juego {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+button {
+  background-color: #1e2328;
+  color: #c89b3c;
+  border: 2px solid #c89b3c;
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #c89b3c;
+  color: #010a13;
+  box-shadow: 0 0 10px #c89b3c;
+}
+
+.panel-info {
+  margin-bottom: 20px;
+}
+
+.mensaje {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.victoria { color: #00ff00; text-shadow: 0 0 5px #00ff00; }
+.derrota { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+.temporizador.peligro { color: #ff0000; font-weight: bold; }
